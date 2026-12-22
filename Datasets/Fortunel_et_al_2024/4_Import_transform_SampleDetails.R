@@ -13,6 +13,8 @@ load('1_QC_ACi_data.Rdata',verbose=TRUE)
 
 # Importing the author's sample information
 SampleDetails=read.csv("SampleInfo.csv")
+LMA = read.csv("LMA_ALT2024.csv")
+SampleDetails = merge(x = SampleDetails, y = LMA, by = "SampleID", all.x = TRUE)
 
 # Inform the various information required
 SampleDetails$Site_name="Paracou" # Note that the site_name should be present in your Site.csv file
@@ -23,7 +25,7 @@ SampleDetails$Phenological_stage="Mature"
 SampleDetails$Photosynthetic_pathway="C3"
 SampleDetails$Plant_type="Wild" # Wild, Agricultural, or Ornamental
 SampleDetails$Soil="Natural" # Natural, Managed or Pot
-SampleDetails$LMA=NA # Leaf mass area in g m-2. Here, LMA is already informed so I just print it 
+SampleDetails$LMA=SampleDetails$LMA_g_m2 # Leaf mass area in g m-2. Here, LMA is already informed so I just print it 
 SampleDetails$Narea=NA # Nitrogen content per surface area in g m-2
 SampleDetails$Nmass=NA # Nitrogen content on a leaf dry weight basis. In mg . g  (i.e per thousand)
 SampleDetails$Parea=NA # Phosphorus content per surface area in g m-2
